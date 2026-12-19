@@ -1,4 +1,5 @@
 import type { Env } from "../../workers/app";
+import { isDevelopmentMode } from "./mode";
 import type { AppendMessageInput } from "../../workers/item-store";
 import {
   isPermanentAutoReplyError,
@@ -14,7 +15,7 @@ import { defaultState, sanitizeState, type WorkspaceState } from "../../workers/
 // Cloudflare's local platform proxy cannot run internal Durable Objects,
 // so use an in-memory fallback for local development. Production uses the DO.
 let fallbackState: WorkspaceState = structuredClone(defaultState);
-export const useDurableObject = import.meta.env.MODE !== "development";
+export const useDurableObject = !isDevelopmentMode();
 
 type FallbackJob = AutoReplyJob & {
   id: string;
@@ -162,7 +163,7 @@ async function runFallbackJob(env: Env, id: string): Promise<void> {
         appendOutgoing: async (igId, contactId, text) => {
           await appendMessage(env, { direction: "out", igId, contactId, text, time: Date.now() });
         },
-        allowSimulate: import.meta.env.MODE === "development",
+        allowSimulate: isDevelopmentMode(),
       },
       job,
     );

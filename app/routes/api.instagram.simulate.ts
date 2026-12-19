@@ -1,5 +1,6 @@
 import type { Route } from "./+types/api.instagram.simulate";
 import { requireAuth } from "~/lib/auth";
+import { isDevelopmentMode } from "~/lib/mode";
 import { appendMessage, scheduleAutoReply } from "~/lib/workspace-store";
 
 function json(data: unknown, status = 200) {
@@ -10,7 +11,7 @@ function json(data: unknown, status = 200) {
 export async function action({ request, context }: Route.ActionArgs) {
   const denied = await requireAuth(request, context.cloudflare.env);
   if (denied) return denied;
-  if (import.meta.env.MODE !== "development") return json({ error: "Not found" }, 404);
+  if (!isDevelopmentMode()) return json({ error: "Not found" }, 404);
   if (request.headers.get("sec-fetch-site") !== "same-origin" || !request.headers.get("content-type")?.includes("application/json")) {
     return json({ error: "Same-origin JSON required." }, 403);
   }

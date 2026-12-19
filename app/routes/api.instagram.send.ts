@@ -1,5 +1,6 @@
 import type { Route } from "./+types/api.instagram.send";
 import { requireAuth } from "~/lib/auth";
+import { isDevelopmentMode } from "~/lib/mode";
 import { appendMessage, loadState } from "~/lib/workspace-store";
 
 function json(data: unknown, status = 200) {
@@ -57,7 +58,7 @@ export async function action({ request, context }: Route.ActionArgs) {
       console.error("Instagram send error", e);
       return json({ error: "Could not reach Instagram. Try again." }, 502);
     }
-  } else if (import.meta.env.MODE === "development") {
+  } else if (isDevelopmentMode()) {
     simulated = true; // local dev without credentials: persist locally so the UI is testable
   } else {
     return json({ error: "Instagram is not connected. Configure IG_ACCESS_TOKEN and IG_ACCOUNT_ID." }, 503);

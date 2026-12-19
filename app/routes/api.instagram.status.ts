@@ -1,5 +1,6 @@
 import type { Route } from "./+types/api.instagram.status";
 import { requireAuth } from "~/lib/auth";
+import { isDevelopmentMode } from "~/lib/mode";
 import { getAutoReplyStatus } from "~/lib/workspace-store";
 
 function json(data: unknown, status = 200) {
@@ -15,7 +16,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     connected: !!(env.IG_ACCESS_TOKEN && env.IG_ACCOUNT_ID),
     webhookReady: !!(env.META_APP_SECRET && env.IG_VERIFY_TOKEN),
     aiReady: !!env.CAMELRUN,
-    simulated: import.meta.env.MODE === "development",
+    simulated: isDevelopmentMode(),
     autoReply: await getAutoReplyStatus(env),
   });
 }

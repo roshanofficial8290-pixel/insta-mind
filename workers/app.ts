@@ -1,4 +1,5 @@
 import { createRequestHandler } from "react-router";
+import { getMode } from "../app/lib/mode";
 import type { CamelAiBinding } from "./camelai-binding";
 import type { ItemStore } from "./item-store";
 
@@ -25,7 +26,7 @@ declare module "react-router" {
 
 const requestHandler = createRequestHandler(
   () => import("virtual:react-router/server-build"),
-  import.meta.env.MODE,
+  getMode(),
 );
 
 function shouldServeAsset(request: Request): boolean {
