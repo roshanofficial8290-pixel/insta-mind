@@ -14,6 +14,8 @@ React Router SSR scaffolded by camelAI with Tailwind v4 and shadcn-style UI prim
 
 Build scripts must declare every CLI they use in `dependencies` or `devDependencies`; package scripts can then resolve those binaries from `node_modules/.bin`.
 
+`wrangler.jsonc` aliases `virtual:react-router/server-build` to `./build/server/index.js`, so run `npm run build` before `wrangler deploy`. The React Router Vite plugin still owns that virtual module during `npm run dev`; the alias is only for Wrangler's esbuild bundle.
+
 ## Persistence (Durable Objects + SQLite)
 
 Use SQLite-backed Durable Objects for persistence: add the class under `workers/`, export it from `workers/app.ts`, and declare it in `wrangler.jsonc` under `durable_objects.bindings` plus a `migrations` entry with `new_sqlite_classes`.

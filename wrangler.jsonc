@@ -5,6 +5,11 @@
   "compatibility_flags": [
     "nodejs_compat"
   ],
+  // Wrangler/esbuild does not know React Router's virtual module. Map it to the
+  // SSR build emitted by `react-router build` (run `npm run build` first).
+  "alias": {
+    "virtual:react-router/server-build": "./build/server/index.js"
+  },
   "assets": {
     "directory": "./public/",
     "binding": "ASSETS"
