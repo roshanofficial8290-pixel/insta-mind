@@ -1,0 +1,14 @@
+# Copy to .dev.vars for local development (never commit real values).
+# Workspace password — when set, all dashboard/API routes require sign-in.
+# Leave unset only for a trusted local demo.
+AUTH_PASSWORD=replace-with-a-strong-password
+# Optional. If omitted, AUTH_PASSWORD is used to sign session cookies.
+# Set a separate long random value in production.
+AUTH_SECRET=replace-with-a-long-random-string
+# Webhook verification (Meta webhook setup)
+IG_VERIFY_TOKEN=replace-with-a-random-string
+# App secret used to verify X-Hub-Signature-256 on incoming webhooks
+META_APP_SECRET=replace-with-meta-app-secret
+# Page access token + Instagram account ID for sending DMs (Graph API)
+IG_ACCESS_TOKEN=replace-with-page-access-token
+IG_ACCOUNT_ID=replace-with-instagram-business-account-id

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+.react-router/
+
+# Local environment and secrets
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# Cloudflare local state
+.wrangler/
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+coverage/
+*.local
